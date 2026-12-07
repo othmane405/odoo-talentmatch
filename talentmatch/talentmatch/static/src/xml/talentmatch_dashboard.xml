@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="talentmatch.TalentMatchDashboard" owl="1">
+        <div class="o_talentmatch_dashboard">
+            <header class="o_talentmatch_dashboard_header">
+                <div class="o_talentmatch_dashboard_identity">
+                    <span class="o_talentmatch_wordmark" aria-hidden="true">TM</span>
+                    <div>
+                        <span class="o_talentmatch_eyebrow">TALENT INTELLIGENCE <span>/</span> RECRUTEMENT</span>
+                        <h1>TalentMatch <em>AI</em></h1>
+                        <p class="o_talentmatch_dashboard_intro">
+                            Des compétences attendues aux preuves concrètes dans les CV.
+                        </p>
+                    </div>
+                </div>
+                <nav class="o_talentmatch_dashboard_actions" aria-label="Actions TalentMatch">
+                    <button class="btn o_talentmatch_button_secondary" t-on-click="this.openHistory">
+                        Historique des analyses
+                    </button>
+                    <button class="btn o_talentmatch_button_primary" t-on-click="this.openApplicants">
+                        Ouvrir les candidatures
+                    </button>
+                    <button class="btn o_talentmatch_button_secondary o_talentmatch_theme_toggle"
+                            t-on-click="this.toggleTheme"
+                            t-att-aria-label="this.state.theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'"
+                            t-att-aria-pressed="this.state.theme === 'dark'">
+                        <span aria-hidden="true" t-out="this.state.theme === 'dark' ? '☼' : '☾'"/>
+                        <span t-out="this.state.theme === 'dark' ? 'Mode clair' : 'Mode sombre'"/>
+                    </button>
+                    <button class="btn o_talentmatch_button_refresh" t-on-click="this.load" title="Actualiser" aria-label="Actualiser">
+                        <span aria-hidden="true">↻</span>
+                    </button>
+                </nav>
+            </header>
+
+            <div t-if="this.state.loading" class="o_talentmatch_dashboard_loading" role="status">
+                <span class="o_talentmatch_skeleton" aria-hidden="true"/>
+                Chargement des données TalentMatch…
+            </div>
+            <div t-elif="this.state.error" class="o_talentmatch_alert o_talentmatch_alert_danger" role="alert">
+                <strong>Les indicateurs n’ont pas pu être chargés.</strong>
+                <div t-out="this.state.error"/>
+            </div>
+            <t t-elif="this.state.data">
+                <section class="o_talentmatch_metric_strip" aria-label="Indicateurs clés">
+                    <article class="o_talentmatch_metric">
+                        <span class="o_talentmatch_metric_label">Candidatures</span>
+                        <strong t-out="this.state.data.applicantCount"/>
+                        <small>Toutes étapes</small>
+                    </article>
+                    <article class="o_talentmatch_metric">
+                        <span class="o_talentmatch_metric_label">Offres actives</span>
+                        <strong t-out="this.state.data.jobCount"/>
+                        <small>Recrutement</small>
+                    </article>
+                    <article class="o_talentmatch_metric">
+                        <span class="o_talentmatch_metric_label">CV PDF</span>
+                        <strong t-out="this.state.data.pdfCount"/>
+                        <small>Pièces jointes reconnues</small>
+                    </article>
+                    <article class="o_talentmatch_metric">
+                        <span class="o_talentmatch_metric_label">Analyses à jour</span>
+                        <strong t-out="this.state.data.currentAnalysisCount"/>
+                        <small>Résultats réussis</small>
+                    </article>
+                    <article class="o_talentmatch_metric o_talentmatch_metric_featured">
+                        <span class="o_talentmatch_metric_label">Couverture moyenne</span>
+                        <strong t-out="this.state.data.averageScore === null ? '—' : this.formatScore(this.state.data.averageScore)"/>
+                        <small>Preuves fortes · pas une probabilité</small>
+                    </article>
+                    <article class="o_talentmatch_metric o_talentmatch_metric_attention">
+                        <span class="o_talentmatch_metric_label">À traiter</span>
+                        <strong t-out="this.state.data.pendingCount + this.state.data.staleCount + this.state.data.errorCount"/>
+                        <small>
+                            <t t-out="this.state.data.pendingCount"/> non analysées ·
+                            <t t-out="this.state.data.staleCount"/> à actualiser ·
+                            <t t-out="this.state.data.errorCount"/> en erreur ·
+                            <t t-out="this.state.data.analyzingCount"/> en cours
+                        </small>
+                    </article>
+                </section>
+
+                <main class="o_talentmatch_editorial_grid">
+                    <section class="o_talentmatch_section o_talentmatch_section_score">
+                        <div class="o_talentmatch_section_heading">
+                            <span class="o_talentmatch_section_index">01 / ANALYSE</span>
+                            <h2>Répartition des scores</h2>
+                            <p>Analyses réussies, actuelles uniquement</p>
+                        </div>
+                        <div class="o_talentmatch_score_body">
+                            <div class="o_talentmatch_score_feature">
+                                <div class="o_talentmatch_score_ring"
+                                     role="img"
+                                     t-att-aria-label="'Couverture moyenne : ' + (this.state.data.averageScore === null ? 'indisponible' : this.formatScore(this.state.data.averageScore))"
+                                     t-att-style="'--tm-score: ' + (this.state.data.averageScore === null ? 0 : this.state.data.averageScore)">
+                                    <div class="o_talentmatch_score_ring_inner">
+                                        <strong t-out="this.state.data.averageScore === null ? '—' : this.formatScore(this.state.data.averageScore)"/>
+                                    </div>
+                                </div>
+                                <span>Couverture moyenne</span>
+                                <small>Compétences étayées par des preuves vérifiées</small>
+                            </div>
+                            <div class="o_talentmatch_bar_chart">
+                                <div t-foreach="this.state.data.scoreBands" t-as="band" t-key="band.label"
+                                     class="o_talentmatch_bar_row">
+                                    <span t-out="band.label"/>
+                                    <div class="o_talentmatch_bar_track">
+                                        <div class="o_talentmatch_bar_fill"
+                                             t-att-style="'width: ' + band.width + '%'"/>
+                                    </div>
+                                    <strong t-out="band.count"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="o_talentmatch_section o_talentmatch_section_jobs">
+                        <div class="o_talentmatch_section_heading">
+                            <span class="o_talentmatch_section_index">02 / RECRUTEMENT</span>
+                            <h2>Candidatures par offre</h2>
+                            <p>Volume enregistré dans Recrutement</p>
+                        </div>
+                        <div t-if="this.state.data.jobDistribution.length" class="o_talentmatch_bar_chart">
+                            <div t-foreach="this.state.data.jobDistribution" t-as="item" t-key="item.name"
+                                 class="o_talentmatch_bar_row">
+                                <span class="o_talentmatch_bar_label" t-out="item.name"/>
+                                <div class="o_talentmatch_bar_track">
+                                    <div class="o_talentmatch_bar_fill o_talentmatch_bar_fill_secondary"
+                                         t-att-style="'width: ' + item.width + '%'"/>
+                                </div>
+                                <strong t-out="item.count"/>
+                            </div>
+                        </div>
+                        <p t-else="" class="o_talentmatch_empty">Aucune candidature n’est associée à une offre.</p>
+                    </section>
+
+                    <section class="o_talentmatch_section o_talentmatch_section_candidates">
+                        <div class="o_talentmatch_section_heading">
+                            <span class="o_talentmatch_section_index">03 / COUVERTURE</span>
+                            <h2>Couvertures les plus élevées</h2>
+                            <p>Classement descriptif · pas une recommandation d’embauche</p>
+                        </div>
+                        <div t-if="this.state.data.topCandidates.length" class="o_talentmatch_candidate_list">
+                            <div t-foreach="this.state.data.topCandidates" t-as="candidate" t-key="candidate.id"
+                                 class="o_talentmatch_candidate_row">
+                                <span class="o_talentmatch_candidate_name" t-out="candidate.partner_name"/>
+                                <span class="o_talentmatch_candidate_job"
+                                      t-out="candidate.job_id ? candidate.job_id[1] : 'Offre non définie'"/>
+                                <strong t-out="this.formatScore(candidate.talentmatch_score)"/>
+                            </div>
+                        </div>
+                        <p t-else="" class="o_talentmatch_empty">Aucune analyse actuelle à afficher.</p>
+                    </section>
+
+                    <section class="o_talentmatch_section o_talentmatch_section_attention">
+                        <div class="o_talentmatch_section_heading">
+                            <span class="o_talentmatch_section_index">04 / À EXAMINER</span>
+                            <h2>Couverture sous 50 %</h2>
+                            <p>Seuil de lecture · pas une décision de recrutement</p>
+                        </div>
+                        <div t-if="this.state.data.lowCandidates.length" class="o_talentmatch_candidate_list">
+                            <div t-foreach="this.state.data.lowCandidates" t-as="candidate" t-key="candidate.id"
+                                 class="o_talentmatch_candidate_row">
+                                <span class="o_talentmatch_candidate_name" t-out="candidate.partner_name"/>
+                                <span class="o_talentmatch_candidate_job"
+                                      t-out="candidate.job_id ? candidate.job_id[1] : 'Offre non définie'"/>
+                                <strong t-out="this.formatScore(candidate.talentmatch_score)"/>
+                            </div>
+                        </div>
+                        <p t-else="" class="o_talentmatch_empty">Aucune analyse actuelle sous ce seuil.</p>
+                    </section>
+
+                    <section class="o_talentmatch_section o_talentmatch_section_skills">
+                        <div class="o_talentmatch_section_heading">
+                            <span class="o_talentmatch_section_index">05 / PREUVES VALIDÉES</span>
+                            <h2>Compétences démontrées</h2>
+                            <p>Nombre de CV actuels où une preuve a été validée</p>
+                        </div>
+                        <div t-if="this.state.data.demonstratedSkills.length" class="o_talentmatch_skill_list">
+                            <div t-foreach="this.state.data.demonstratedSkills" t-as="skill" t-key="skill.name"
+                                 class="o_talentmatch_skill_row">
+                                <span t-out="skill.name"/>
+                                <strong t-out="skill.count"/>
+                            </div>
+                        </div>
+                        <p t-else="" class="o_talentmatch_empty">Aucune preuve actuelle à agréger.</p>
+                    </section>
+
+                    <section class="o_talentmatch_section o_talentmatch_section_review">
+                        <div class="o_talentmatch_section_heading">
+                            <span class="o_talentmatch_section_index">06 / REVUE HUMAINE</span>
+                            <h2>Compétences à vérifier</h2>
+                            <p>Mentions seules et compétences non démontrées</p>
+                        </div>
+                        <div t-if="this.state.data.skillsToReview.length" class="o_talentmatch_skill_list">
+                            <div t-foreach="this.state.data.skillsToReview" t-as="skill" t-key="skill.name"
+                                 class="o_talentmatch_skill_row">
+                                <span t-out="skill.name"/>
+                                <strong t-out="skill.count"/>
+                            </div>
+                        </div>
+                        <p t-else="" class="o_talentmatch_empty">Aucune compétence à agréger.</p>
+                    </section>
+
+                    <section class="o_talentmatch_section o_talentmatch_section_history">
+                        <div class="o_talentmatch_section_heading o_talentmatch_history_heading">
+                            <div>
+                                <span class="o_talentmatch_section_index">JOURNAL D’ACTIVITÉ</span>
+                                <h2>Historique récent</h2>
+                                <p>Tentatives enregistrées par le moteur TalentMatch</p>
+                            </div>
+                            <button class="btn o_talentmatch_history_link" t-on-click="this.openHistory">
+                                Tout l’historique
+                            </button>
+                        </div>
+                        <div t-if="this.state.data.history.length" class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Candidat</th>
+                                        <th>Offre</th>
+                                        <th>État</th>
+                                        <th>Terminée</th>
+                                        <th>Durée</th>
+                                        <th>Modèle</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.data.history" t-as="entry" t-key="entry.id">
+                                        <td t-out="entry.applicant_id ? entry.applicant_id[1] : 'Candidature supprimée'"/>
+                                        <td t-out="entry.job_id ? entry.job_id[1] : '—'"/>
+                                        <td>
+                                            <span class="badge o_talentmatch_status_badge"
+                                                  t-att-class="entry.state === 'analyzed' ? 'o_talentmatch_status_demonstrated' : (entry.state === 'error' ? 'o_talentmatch_status_error' : 'o_talentmatch_status_neutral')"
+                                                  t-out="entry.state"/>
+                                            <small t-if="entry.state === 'error' &amp;&amp; entry.error_detail"
+                                                   class="d-block o_talentmatch_error_text"
+                                                   t-out="entry.error_detail"/>
+                                        </td>
+                                        <td t-out="this.formatDate(entry.completed_at)"/>
+                                        <td t-out="entry.duration_seconds ? Math.round(entry.duration_seconds) + ' s' : '—'"/>
+                                        <td t-out="entry.llm_model || '—'"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p t-else="" class="o_talentmatch_empty">Aucune tentative d’analyse n’est enregistrée.</p>
+                    </section>
+                </main>
+
+                <p class="o_talentmatch_dashboard_note">
+                    Le score représente la part des compétences attendues appuyées par des preuves textuelles vérifiées.
+                    Il ne constitue ni une probabilité de réussite ni une décision automatique.
+                    Les analyses obsolètes et échouées sont exclues des agrégats de score.
+                </p>
+            </t>
+        </div>
+    </t>
+    <t t-name="talentmatch.TalentMatchScoreRing" owl="1">
+        <div class="o_talentmatch_score_ring o_talentmatch_score_ring_field"
+             role="img"
+             t-att-aria-label="'Couverture des preuves fortes : ' + this.formattedScore"
+             t-att-style="'--tm-score: ' + this.score">
+            <div class="o_talentmatch_score_ring_inner">
+                <strong t-out="this.formattedScore"/>
+                <span>preuves fortes</span>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_talentmatch_analysis_user,TalentMatch analysis read,talentmatch.analysis,hr_recruitment.group_hr_recruitment_user,r,
+restrict_talentmatch_analysis_company,TalentMatch analysis company restriction,talentmatch.analysis,,crud,"[('applicant_id.company_id', 'in', company_ids + [False])]"
+access_talentmatch_skill_review_user,TalentMatch skill review,talentmatch.skill.review,hr_recruitment.group_hr_recruitment_user,ru,
+restrict_talentmatch_skill_review_company,TalentMatch review company restriction,talentmatch.skill.review,,crud,"[('applicant_id.company_id', 'in', company_ids + [False])]"
+access_talentmatch_review_audit_user,TalentMatch review audit read,talentmatch.review.audit,hr_recruitment.group_hr_recruitment_user,r,
+restrict_talentmatch_review_audit_company,TalentMatch audit company restriction,talentmatch.review.audit,,crud,"[('review_id.applicant_id.company_id', 'in', company_ids + [False])]"
+access_talentmatch_comparison_wizard_user,TalentMatch comparison wizard,talentmatch.comparison.wizard,hr_recruitment.group_hr_recruitment_user,crud,

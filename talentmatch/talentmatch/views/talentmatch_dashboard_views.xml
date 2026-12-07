@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_talentmatch_applicant_search" model="ir.ui.view">
+        <field name="name">talentmatch.applicant.search</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <search string="Candidatures TalentMatch">
+                <field name="partner_name" string="Candidat"/>
+                <field name="job_id" string="Offre"/>
+                <field name="talentmatch_detected_skills" string="Compétence démontrée"/>
+                <field name="talentmatch_missing_skills" string="Compétence à vérifier"/>
+                <separator/>
+                <filter
+                    name="has_demonstrated_skills"
+                    string="Au moins une compétence démontrée"
+                    domain="[('talentmatch_demonstrated_count', '&gt;', 0)]"
+                />
+                <filter
+                    name="has_mentions_only"
+                    string="Mentions sans preuve"
+                    domain="[('talentmatch_mentioned_count', '&gt;', 0)]"
+                />
+                <filter
+                    name="has_unconfirmed_skills"
+                    string="Vérification humaine requise"
+                    domain="[('talentmatch_unconfirmed_count', '&gt;', 0)]"
+                />
+                <group>
+                    <filter
+                        name="group_by_job"
+                        string="Offre d'emploi"
+                        context="{'group_by': 'job_id'}"
+                    />
+                    <filter
+                        name="group_by_stage"
+                        string="Étape de recrutement"
+                        context="{'group_by': 'stage_id'}"
+                    />
+                    <filter
+                        name="group_by_recruiter"
+                        string="Responsable"
+                        context="{'group_by': 'recruiter_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_applicant_kanban" model="ir.ui.view">
+        <field name="name">talentmatch.applicant.kanban</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <kanban
+                string="Cartographie des preuves"
+                default_group_by="job_id"
+                class="o_talentmatch_kanban"
+            >
+                <field name="partner_name"/>
+                <field name="job_id"/>
+                <field name="talentmatch_score"/>
+                <field name="talentmatch_total_skills"/>
+                <field name="talentmatch_demonstrated_count"/>
+                <field name="talentmatch_mentioned_count"/>
+                <field name="talentmatch_unconfirmed_count"/>
+                <field name="talentmatch_analysis_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_talentmatch_card">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div class="min-w-0">
+                                    <span class="badge rounded-pill o_talentmatch_brand_badge mb-2">
+                                        ANALYSE DE PREUVES
+                                    </span>
+                                    <field name="partner_name" class="fw-bold fs-5 d-block"/>
+                                    <div class="text-muted">
+                                        <field name="job_id"/>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-muted small">Preuves fortes</div>
+                                    <div class="fw-bold fs-4">
+                                        <field name="talentmatch_score"/>
+                                        <span class="fs-6">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <field
+                                name="talentmatch_score"
+                                widget="progressbar"
+                                class="mt-2"
+                            />
+                            <div class="row text-center border-top mt-3 pt-3">
+                                <div class="col-4">
+                                    <div class="o_talentmatch_status_text o_talentmatch_status_demonstrated">
+                                        <field name="talentmatch_demonstrated_count"/>
+                                        <span> / </span>
+                                        <field name="talentmatch_total_skills"/>
+                                    </div>
+                                    <div class="small text-muted">démontrées</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="o_talentmatch_status_text o_talentmatch_status_mention">
+                                        <field name="talentmatch_mentioned_count"/>
+                                    </div>
+                                    <div class="small text-muted">mentions seules</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="o_talentmatch_status_text o_talentmatch_status_neutral">
+                                        <field name="talentmatch_unconfirmed_count"/>
+                                    </div>
+                                    <div class="small text-muted">à vérifier</div>
+                                </div>
+                            </div>
+                            <footer class="pt-3">
+                                <span class="text-muted small">
+                                    La mention d'une compétence ne vaut pas preuve.
+                                </span>
+                                <field
+                                    name="talentmatch_analysis_state"
+                                    widget="badge"
+                                    decoration-success="talentmatch_analysis_state == 'analyzed'"
+                                    decoration-danger="talentmatch_analysis_state == 'error'"
+                                />
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_applicant_list" model="ir.ui.view">
+        <field name="name">talentmatch.applicant.list</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list class="o_talentmatch_analysis_view" string="Candidatures — analyse des preuves" default_order="talentmatch_score desc">
+                <header>
+                    <button
+                        name="action_open_comparison"
+                        type="object"
+                        string="Comparer les preuves"
+                        display="always"
+                        class="btn-primary"
+                    />
+                </header>
+                <field name="partner_name" string="Candidat"/>
+                <field name="job_id" string="Offre"/>
+                <field
+                    name="talentmatch_score"
+                    string="Couverture des preuves fortes"
+                    widget="progressbar"
+                    avg="Moyenne des preuves fortes"
+                />
+                <field
+                    name="talentmatch_demonstrated_count"
+                    string="Démontrées"
+                    optional="show"
+                />
+                <field
+                    name="talentmatch_mentioned_count"
+                    string="Mentions seules"
+                    optional="show"
+                />
+                <field
+                    name="talentmatch_unconfirmed_count"
+                    string="À vérifier"
+                    optional="show"
+                />
+                <field
+                    name="talentmatch_detected_skills"
+                    string="Compétences démontrées"
+                    optional="hide"
+                />
+                <field
+                    name="talentmatch_missing_skills"
+                    string="Compétences à vérifier"
+                    optional="hide"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_applicant_graph" model="ir.ui.view">
+        <field name="name">talentmatch.applicant.graph</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <graph
+                string="Couverture moyenne des preuves fortes par offre"
+                type="bar"
+                class="o_talentmatch_analysis_view"
+            >
+                <field name="job_id"/>
+                <field name="talentmatch_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_applicant_pivot" model="ir.ui.view">
+        <field name="name">talentmatch.applicant.pivot</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des preuves par offre" class="o_talentmatch_analysis_view">
+                <field name="job_id" type="row"/>
+                <field name="stage_id" type="col"/>
+                <field name="talentmatch_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_talentmatch_dashboard" model="ir.actions.act_window">
+        <field name="name">TalentMatch AI</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">kanban,list,graph,pivot,form</field>
+        <field name="search_view_id" ref="view_talentmatch_applicant_search"/>
+        <field name="domain">
+            [('talentmatch_total_skills', '&gt;', 0), ('talentmatch_analysis_is_stale', '=', False)]
+        </field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune cartographie de preuves n'est disponible pour le moment.
+            </p>
+            <p>
+                Ouvrez une candidature dans Recrutement et lancez son analyse TalentMatch pour commencer.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_talentmatch_dashboard_client" model="ir.actions.client">
+        <field name="name">TalentMatch AI</field>
+        <field name="tag">talentmatch_dashboard</field>
+    </record>
+
+    <record id="action_talentmatch_history" model="ir.actions.act_window">
+        <field name="name">Historique TalentMatch</field>
+        <field name="res_model">talentmatch.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="action_talentmatch_dashboard_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_talentmatch_applicant_kanban"/>
+        <field name="act_window_id" ref="action_talentmatch_dashboard"/>
+    </record>
+
+    <record id="action_talentmatch_dashboard_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_talentmatch_applicant_list"/>
+        <field name="act_window_id" ref="action_talentmatch_dashboard"/>
+    </record>
+
+    <record id="action_talentmatch_dashboard_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_talentmatch_applicant_graph"/>
+        <field name="act_window_id" ref="action_talentmatch_dashboard"/>
+    </record>
+
+    <record id="action_talentmatch_dashboard_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="4"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_talentmatch_applicant_pivot"/>
+        <field name="act_window_id" ref="action_talentmatch_dashboard"/>
+    </record>
+
+    <menuitem
+        id="menu_talentmatch_root"
+        name="TalentMatch AI"
+        parent="hr_recruitment.menu_hr_recruitment_root"
+        action="action_talentmatch_dashboard_client"
+        sequence="25"
+        groups="hr_recruitment.group_hr_recruitment_user"
+    />
+</odoo>

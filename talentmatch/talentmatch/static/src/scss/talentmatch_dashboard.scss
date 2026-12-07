@@ -1,0 +1,1247 @@
+:root {
+    --tm-bg: #F7F6F2;
+    --tm-surface: #FFFFFF;
+    --tm-ink: #0F172A;
+    --tm-muted: #64748B;
+    --tm-muted-aa: #5F6B7B;
+    --tm-accent: #10B981;
+    --tm-accent-hover: #059669;
+    --tm-accent-soft: #D1FAE5;
+    --tm-accent-ink: #047857;
+    --tm-on-accent: #0F172A;
+    --tm-warning: #F59E0B;
+    --tm-warning-soft: #FEF3C7;
+    --tm-warning-ink: #92400E;
+    --tm-danger: #DC2626;
+    --tm-danger-soft: #FEE2E2;
+    --tm-danger-ink: #B91C1C;
+    --tm-border: #E5E3DC;
+    --tm-focus: #10B981;
+    --tm-navbar-bg: #0F172A;
+    --tm-navbar-ink: #F1F5F9;
+    --tm-inverse-ink: #F1F5F9;
+    --tm-inverse-muted: #CBD5E1;
+    --tm-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.28);
+    --tm-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --tm-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --tm-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+    --tm-display-font: "Fraunces", "Playfair Display", Georgia, serif;
+    --tm-body-font: "Inter", "DM Sans", system-ui, sans-serif;
+}
+
+:root[data-talentmatch-theme="dark"] {
+    --tm-bg: #0B1220;
+    --tm-surface: #111A2E;
+    --tm-ink: #F1F5F9;
+    --tm-muted: #94A3B8;
+    --tm-muted-aa: #94A3B8;
+    --tm-accent-soft: #064E3B;
+    --tm-accent-ink: #A7F3D0;
+    --tm-warning-soft: #78350F;
+    --tm-warning-ink: #FCD34D;
+    --tm-danger-soft: #7F1D1D;
+    --tm-danger-ink: #FCA5A5;
+    --tm-border: #1E293B;
+    --tm-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.38);
+    --tm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --tm-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+    --tm-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.36);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-talentmatch-theme]) {
+        --tm-bg: #0B1220;
+        --tm-surface: #111A2E;
+        --tm-ink: #F1F5F9;
+        --tm-muted: #94A3B8;
+        --tm-muted-aa: #94A3B8;
+        --tm-accent-soft: #064E3B;
+        --tm-accent-ink: #A7F3D0;
+        --tm-warning-soft: #78350F;
+        --tm-warning-ink: #FCD34D;
+        --tm-danger-soft: #7F1D1D;
+        --tm-danger-ink: #FCA5A5;
+        --tm-border: #1E293B;
+        --tm-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.38);
+        --tm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+        --tm-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+        --tm-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.36);
+    }
+}
+
+.o_talentmatch_dashboard,
+.o_talentmatch_kanban,
+.o_talentmatch_analysis_view,
+.o_talentmatch_applicant_page,
+.o_talentmatch_history_view,
+.o_talentmatch_comparison {
+    font-family: var(--tm-body-font);
+    color-scheme: light;
+    --tm-muted: var(--tm-muted-aa);
+}
+
+:root[data-talentmatch-theme="dark"] .o_talentmatch_dashboard,
+:root[data-talentmatch-theme="dark"] .o_talentmatch_kanban,
+:root[data-talentmatch-theme="dark"] .o_talentmatch_analysis_view,
+:root[data-talentmatch-theme="dark"] .o_talentmatch_applicant_page,
+:root[data-talentmatch-theme="dark"] .o_talentmatch_history_view,
+:root[data-talentmatch-theme="dark"] .o_talentmatch_comparison {
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-talentmatch-theme]) .o_talentmatch_dashboard,
+    :root:not([data-talentmatch-theme]) .o_talentmatch_kanban,
+    :root:not([data-talentmatch-theme]) .o_talentmatch_analysis_view,
+    :root:not([data-talentmatch-theme]) .o_talentmatch_applicant_page,
+    :root:not([data-talentmatch-theme]) .o_talentmatch_history_view,
+    :root:not([data-talentmatch-theme]) .o_talentmatch_comparison {
+        color-scheme: dark;
+    }
+}
+
+.o_talentmatch_dashboard {
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    padding: 1.5rem clamp(1rem, 3.2vw, 3rem) 2.5rem;
+    background: var(--tm-bg);
+    color: var(--tm-ink);
+
+    h1,
+    h2,
+    h3,
+    .o_talentmatch_metric strong,
+    .o_talentmatch_score_ring strong,
+    .o_talentmatch_skill_row strong {
+        font-family: var(--tm-display-font);
+        letter-spacing: -0.035em;
+    }
+}
+
+.o_talentmatch_dashboard_header,
+.o_talentmatch_dashboard_identity,
+.o_talentmatch_dashboard_actions {
+    display: flex;
+    align-items: center;
+}
+
+.o_talentmatch_dashboard_header {
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0.8rem 0 1.5rem;
+    border-bottom: 1px solid var(--tm-border);
+}
+
+.o_talentmatch_dashboard_identity {
+    min-width: 0;
+    gap: 1rem;
+}
+
+.o_talentmatch_wordmark {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--tm-accent);
+    border-radius: 1rem;
+    background: var(--tm-accent);
+    color: var(--tm-on-accent);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.o_talentmatch_eyebrow,
+.o_talentmatch_section_index {
+    color: var(--tm-accent-ink);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+}
+
+.o_talentmatch_dashboard_header h1 {
+    margin: 0.3rem 0;
+    color: var(--tm-ink);
+    font-family: var(--tm-display-font);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.08;
+
+    em {
+        color: var(--tm-accent-ink);
+        font-size: 0.72em;
+        font-style: normal;
+    }
+}
+
+.o_talentmatch_dashboard_intro {
+    margin: 0;
+    color: var(--tm-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.o_talentmatch_dashboard_actions {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.55rem;
+}
+
+.o_talentmatch_dashboard .btn,
+.o_talentmatch_applicant_page .btn,
+.o_talentmatch_history_view .btn {
+    min-height: 2.75rem;
+    border-radius: 0.75rem;
+    font-family: var(--tm-body-font);
+    font-size: 0.78rem;
+    font-weight: 650;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--tm-focus);
+        outline-offset: 2px;
+        box-shadow: var(--tm-focus-ring);
+    }
+}
+
+.o_talentmatch_applicant_page .btn-primary,
+.o_talentmatch_history_view .btn-primary {
+    border-color: var(--tm-accent);
+    background: var(--tm-accent);
+    color: var(--tm-on-accent);
+
+    &:hover {
+        border-color: var(--tm-accent-hover);
+        background: var(--tm-accent-hover);
+        color: var(--tm-on-accent);
+    }
+}
+
+.o_talentmatch_applicant_page .btn-secondary,
+.o_talentmatch_history_view .btn-secondary {
+    border-color: var(--tm-border);
+    background: var(--tm-surface);
+    color: var(--tm-ink);
+
+    &:hover {
+        border-color: var(--tm-accent);
+        background: var(--tm-accent-soft);
+        color: var(--tm-ink);
+    }
+}
+
+.o_talentmatch_button_secondary,
+.o_talentmatch_button_refresh {
+    border: 1px solid var(--tm-border);
+    background: var(--tm-surface);
+    color: var(--tm-ink);
+
+    &:hover {
+        border-color: var(--tm-accent);
+        background: var(--tm-accent-soft);
+        color: var(--tm-ink);
+    }
+}
+
+.o_talentmatch_button_primary {
+    border: 1px solid var(--tm-accent);
+    background: var(--tm-accent);
+    color: var(--tm-on-accent);
+
+    &:hover {
+        border-color: var(--tm-accent-hover);
+        background: var(--tm-accent-hover);
+        color: var(--tm-on-accent);
+    }
+}
+
+.o_talentmatch_theme_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    span:first-child {
+        font-size: 1.05rem;
+    }
+}
+
+.o_talentmatch_button_refresh {
+    width: 2.75rem;
+    padding: 0;
+    font-size: 1.35rem !important;
+}
+
+.o_talentmatch_metric_strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 1.4rem 0 1.8rem;
+    overflow: hidden;
+    border: 1px solid var(--tm-border);
+    border-radius: 1rem;
+    background: var(--tm-surface);
+    box-shadow: var(--tm-shadow-sm);
+}
+
+.o_talentmatch_metric {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+    border-right: 1px solid var(--tm-border);
+
+    &:last-child {
+        border-right: 0;
+    }
+
+    strong {
+        margin: 0.35rem 0 0.2rem;
+        color: var(--tm-ink);
+        font-size: clamp(1.35rem, 2vw, 1.9rem);
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    small {
+        color: var(--tm-muted);
+        font-size: 0.67rem;
+        line-height: 1.5;
+    }
+}
+
+.o_talentmatch_metric_label {
+    color: var(--tm-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.o_talentmatch_metric_featured {
+    background: var(--tm-accent-soft);
+
+    strong {
+        color: var(--tm-accent-ink);
+    }
+}
+
+.o_talentmatch_metric_attention strong {
+    color: var(--tm-warning-ink);
+}
+
+.o_talentmatch_editorial_grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.o_talentmatch_section {
+    min-width: 0;
+    padding: 1.4rem;
+    border: 1px solid var(--tm-border);
+    border-radius: 1rem;
+    background: var(--tm-surface);
+    box-shadow: var(--tm-shadow-sm);
+}
+
+.o_talentmatch_section_score {
+    grid-column: span 7;
+    background: var(--tm-ink);
+    color: var(--tm-inverse-ink);
+
+    .o_talentmatch_section_index {
+        color: var(--tm-accent);
+    }
+
+    .o_talentmatch_section_heading h2 {
+        color: var(--tm-inverse-ink);
+    }
+
+    .o_talentmatch_section_heading p {
+        color: var(--tm-inverse-muted);
+    }
+
+    .o_talentmatch_bar_row {
+        color: var(--tm-inverse-muted);
+
+        strong {
+            color: var(--tm-inverse-ink);
+        }
+    }
+
+    .o_talentmatch_bar_track {
+        background: var(--tm-border);
+    }
+
+    .o_talentmatch_score_ring_inner {
+        background: var(--tm-ink);
+        color: var(--tm-inverse-ink);
+    }
+}
+
+:root[data-talentmatch-theme="dark"] .o_talentmatch_section_score {
+    background: var(--tm-surface);
+    color: var(--tm-ink);
+
+    .o_talentmatch_section_heading h2,
+    .o_talentmatch_bar_row strong {
+        color: var(--tm-ink);
+    }
+
+    .o_talentmatch_section_heading p,
+    .o_talentmatch_bar_row {
+        color: var(--tm-muted);
+    }
+
+    .o_talentmatch_score_ring_inner {
+        background: var(--tm-surface);
+        color: var(--tm-ink);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-talentmatch-theme]) .o_talentmatch_section_score {
+        background: var(--tm-surface);
+        color: var(--tm-ink);
+
+        .o_talentmatch_section_heading h2,
+        .o_talentmatch_bar_row strong {
+            color: var(--tm-ink);
+        }
+
+        .o_talentmatch_section_heading p,
+        .o_talentmatch_bar_row {
+            color: var(--tm-muted);
+        }
+
+        .o_talentmatch_score_ring_inner {
+            background: var(--tm-surface);
+            color: var(--tm-ink);
+        }
+    }
+}
+
+.o_talentmatch_section_jobs,
+.o_talentmatch_section_attention {
+    grid-column: span 5;
+}
+
+.o_talentmatch_section_candidates {
+    grid-column: span 7;
+}
+
+.o_talentmatch_section_skills,
+.o_talentmatch_section_review {
+    grid-column: span 6;
+}
+
+.o_talentmatch_section_history {
+    grid-column: 1 / -1;
+}
+
+.o_talentmatch_section_heading {
+    margin-bottom: 1.25rem;
+
+    h2 {
+        margin: 0.35rem 0 0;
+        color: var(--tm-ink);
+        font-family: var(--tm-display-font);
+        font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    p {
+        margin: 0.3rem 0 0;
+        color: var(--tm-muted);
+        font-size: 0.76rem;
+        line-height: 1.6;
+    }
+}
+
+.o_talentmatch_score_body {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.o_talentmatch_score_feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    > span {
+        margin-top: 0.8rem;
+        color: var(--tm-inverse-ink);
+        font-size: 0.8rem;
+        font-weight: 650;
+    }
+
+    small {
+        max-width: 14rem;
+        color: var(--tm-inverse-muted);
+        font-size: 0.7rem;
+        line-height: 1.6;
+    }
+}
+
+:root[data-talentmatch-theme="dark"] .o_talentmatch_score_feature {
+    color: var(--tm-ink);
+
+    > span,
+    small {
+        color: var(--tm-ink);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-talentmatch-theme]) .o_talentmatch_score_feature {
+        color: var(--tm-ink);
+
+        > span,
+        small {
+            color: var(--tm-ink);
+        }
+    }
+}
+
+.o_talentmatch_score_ring {
+    display: grid;
+    width: clamp(8.5rem, 12vw, 10.5rem);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--tm-accent) calc(var(--tm-score, 0) * 1%),
+        var(--tm-border) 0
+    );
+    animation: tm-score-enter 650ms ease-out both;
+
+    &_inner {
+        display: flex;
+        width: calc(100% - 0.9rem);
+        height: calc(100% - 0.9rem);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--tm-surface);
+        color: var(--tm-ink);
+        text-align: center;
+    }
+
+    strong {
+        font-family: var(--tm-display-font);
+        font-size: clamp(1.35rem, 2.5vw, 2rem);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+    }
+
+    span {
+        margin-top: 0.15rem;
+        color: var(--tm-muted);
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+    }
+}
+
+.o_talentmatch_score_ring_field {
+    width: 7rem;
+    margin: 0.5rem 0;
+
+    .o_talentmatch_score_ring_inner {
+        width: calc(100% - 0.65rem);
+        height: calc(100% - 0.65rem);
+    }
+
+    strong {
+        font-size: 1.35rem;
+    }
+}
+
+@keyframes tm-score-enter {
+    from {
+        transform: scale(0.94);
+        opacity: 0.55;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.o_talentmatch_bar_chart,
+.o_talentmatch_candidate_list {
+    display: flex;
+    flex-direction: column;
+}
+
+.o_talentmatch_bar_chart {
+    gap: 0.85rem;
+}
+
+.o_talentmatch_bar_row {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, 0.8fr) minmax(4rem, 1.6fr) 1.5rem;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--tm-muted);
+    font-size: 0.72rem;
+
+    strong {
+        color: var(--tm-ink);
+        font-size: 0.75rem;
+        text-align: right;
+    }
+}
+
+.o_talentmatch_bar_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_talentmatch_bar_track {
+    height: 0.42rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--tm-border);
+}
+
+.o_talentmatch_bar_fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--tm-accent);
+}
+
+.o_talentmatch_bar_fill_secondary {
+    background: var(--tm-ink);
+}
+
+.o_talentmatch_candidate_row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1.15fr) minmax(8rem, 1.5fr) minmax(4.5rem, auto);
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--tm-border);
+
+    &:first-child {
+        border-top: 1px solid var(--tm-border);
+    }
+
+    strong {
+        color: var(--tm-accent-ink);
+        font-size: 0.78rem;
+        font-weight: 750;
+        text-align: right;
+        white-space: nowrap;
+    }
+}
+
+.o_talentmatch_candidate_name {
+    color: var(--tm-ink);
+    font-size: 0.83rem;
+    font-weight: 650;
+}
+
+.o_talentmatch_candidate_job {
+    overflow: hidden;
+    color: var(--tm-muted);
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_talentmatch_skill_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.2rem;
+}
+
+.o_talentmatch_skill_row {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--tm-border);
+
+    span {
+        overflow: hidden;
+        color: var(--tm-ink);
+        font-size: 0.78rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    strong {
+        color: var(--tm-accent-ink);
+        font-size: 1rem;
+        font-weight: 600;
+    }
+}
+
+.o_talentmatch_history_heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.o_talentmatch_history_link {
+    color: var(--tm-ink);
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--tm-accent-ink);
+    }
+}
+
+.o_talentmatch_dashboard .table,
+.o_talentmatch_comparison .table,
+.o_talentmatch_analysis_view .o_list_table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--tm-ink);
+    --bs-table-border-color: var(--tm-border);
+    --bs-table-hover-bg: var(--tm-accent-soft);
+    color: var(--tm-ink);
+    font-size: 0.75rem;
+
+    thead th {
+        padding: 0.7rem;
+        border-bottom: 1px solid var(--tm-border);
+        color: var(--tm-muted);
+        font-size: 0.64rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    tbody td {
+        padding: 0.8rem 0.7rem;
+        border-bottom: 1px solid var(--tm-border);
+        vertical-align: middle;
+    }
+}
+
+.o_talentmatch_dashboard .table-responsive,
+.o_talentmatch_comparison .table-responsive {
+    border-radius: 0.65rem;
+}
+
+.o_talentmatch_empty {
+    margin: 0;
+    color: var(--tm-muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.o_talentmatch_dashboard_note {
+    max-width: 74rem;
+    margin: 1.25rem auto 0;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--tm-border);
+    color: var(--tm-muted);
+    font-size: 0.73rem;
+    line-height: 1.6;
+}
+
+.o_talentmatch_dashboard_loading {
+    display: flex;
+    min-height: 12rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--tm-muted);
+}
+
+.o_talentmatch_skeleton {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--tm-border), var(--tm-accent-soft), var(--tm-border));
+    background-size: 200% 100%;
+    animation: tm-shimmer 1.3s linear infinite;
+}
+
+@keyframes tm-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.o_talentmatch_alert,
+.o_talentmatch_comparison_notice {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--tm-border);
+    border-radius: 0.85rem;
+    background: var(--tm-surface);
+    color: var(--tm-ink);
+}
+
+.o_talentmatch_alert_danger {
+    border-color: var(--tm-danger);
+    background: var(--tm-danger-soft);
+    color: var(--tm-danger-ink);
+}
+
+.o_talentmatch_error_text {
+    color: var(--tm-danger-ink);
+}
+
+.o_talentmatch_status_badge,
+.o_talentmatch_status_text {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.o_talentmatch_status_badge {
+    min-height: 1.65rem;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.68rem;
+}
+
+.o_talentmatch_status_text {
+    font-size: 0.8rem;
+}
+
+.o_talentmatch_status_demonstrated {
+    background: var(--tm-accent-soft);
+    color: var(--tm-accent-ink);
+}
+
+.o_talentmatch_status_mention,
+.o_talentmatch_status_missing {
+    background: var(--tm-warning-soft);
+    color: var(--tm-warning-ink);
+}
+
+.o_talentmatch_status_error {
+    background: var(--tm-danger-soft);
+    color: var(--tm-danger-ink);
+}
+
+.o_talentmatch_status_neutral {
+    background: var(--tm-border);
+    color: var(--tm-ink);
+}
+
+.o_talentmatch_kanban {
+    background: var(--tm-bg);
+
+    .o_kanban_record {
+        border: 0;
+        background: transparent;
+    }
+
+    .o_talentmatch_card {
+        min-height: 15rem;
+        padding: 1.25rem;
+        border: 1px solid var(--tm-border);
+        border-radius: 1rem;
+        background: var(--tm-surface);
+        box-shadow: var(--tm-shadow-sm);
+        color: var(--tm-ink);
+        transition: box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .o_kanban_record:hover .o_talentmatch_card {
+        box-shadow: var(--tm-shadow-md);
+        transform: translateY(-2px);
+    }
+
+    .o_talentmatch_brand_badge {
+        background: var(--tm-ink);
+        color: var(--tm-surface);
+        letter-spacing: 0.08em;
+    }
+
+    .text-muted {
+        color: var(--tm-muted) !important;
+    }
+
+    .badge.text-bg-success {
+        background: var(--tm-accent-soft) !important;
+        color: var(--tm-accent-ink) !important;
+    }
+
+    .o_talentmatch_analysis_view {
+        background: var(--tm-bg);
+        color: var(--tm-ink);
+
+        .o_list_table {
+            --ListRenderer-thead-bg-color: var(--tm-surface);
+            --ListRenderer-thead-color: var(--tm-muted);
+            color: var(--tm-ink);
+        }
+
+        .o_graph_renderer,
+        .o_pivot {
+            background: var(--tm-surface);
+            color: var(--tm-ink);
+        }
+    }
+
+    .badge.text-bg-danger {
+        background: var(--tm-danger-soft) !important;
+        color: var(--tm-danger-ink) !important;
+    }
+
+    .o_progressbar .o_progress {
+        background: var(--tm-accent);
+    }
+
+    .o_talentmatch_card .border-top {
+        border-color: var(--tm-border) !important;
+    }
+}
+
+.o_talentmatch_applicant_page {
+    color: var(--tm-ink);
+    font-family: var(--tm-body-font);
+
+    h2,
+    h3,
+    h4,
+    h5 {
+        color: var(--tm-ink);
+        font-family: var(--tm-display-font);
+        letter-spacing: -0.025em;
+    }
+
+    .text-muted {
+        color: var(--tm-muted) !important;
+    }
+
+    .o_talentmatch_brand_badge {
+        background: var(--tm-ink);
+        color: var(--tm-surface);
+        letter-spacing: 0.08em;
+    }
+
+    .o_talentmatch_alert {
+        border-radius: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .o_talentmatch_alert_info {
+        border-color: var(--tm-border);
+        background: var(--tm-accent-soft);
+        color: var(--tm-ink);
+    }
+
+    .o_talentmatch_alert_warning {
+        border-color: var(--tm-warning);
+        background: var(--tm-warning-soft);
+        color: var(--tm-warning-ink);
+    }
+
+    .o_talentmatch_alert_danger {
+        border-color: var(--tm-danger);
+        background: var(--tm-danger-soft);
+        color: var(--tm-danger-ink);
+    }
+
+    .o_talentmatch_evidence_report {
+        color: var(--tm-ink);
+
+        .o_talentmatch_evidence_card {
+            border-color: var(--tm-border) !important;
+            border-radius: 1rem !important;
+            box-shadow: var(--tm-shadow-sm);
+            color: var(--tm-ink);
+        }
+
+        .o_talentmatch_evidence_surface {
+            background: var(--tm-surface) !important;
+        }
+
+        .text-muted {
+            color: var(--tm-muted) !important;
+        }
+
+        blockquote {
+            border-color: var(--tm-accent) !important;
+            color: var(--tm-ink);
+            font-style: italic;
+        }
+    }
+}
+
+.o_talentmatch_history_view {
+    background: var(--tm-bg);
+    color: var(--tm-ink);
+    font-family: var(--tm-body-font);
+
+    .o_list_table,
+    .o_form_sheet_bg,
+    .o_form_sheet {
+        background: var(--tm-surface);
+    }
+
+    .o_list_table {
+        --ListRenderer-thead-bg-color: var(--tm-bg);
+        --ListRenderer-thead-color: var(--tm-muted);
+        color: var(--tm-ink);
+    }
+
+    .badge.text-bg-success {
+        background: var(--tm-accent-soft) !important;
+        color: var(--tm-accent-ink) !important;
+    }
+
+    .badge.text-bg-warning {
+        background: var(--tm-warning-soft) !important;
+        color: var(--tm-warning-ink) !important;
+    }
+
+    .badge.text-bg-danger {
+        background: var(--tm-danger-soft) !important;
+        color: var(--tm-danger-ink) !important;
+    }
+
+    .o_form_sheet {
+        border: 1px solid var(--tm-border);
+        border-radius: 1rem;
+        box-shadow: var(--tm-shadow-sm);
+    }
+
+    .o_input,
+    input,
+    textarea,
+    select {
+        border-color: var(--tm-border);
+        border-radius: 0.65rem;
+        background: var(--tm-surface);
+        color: var(--tm-ink);
+    }
+
+    .o_input:focus,
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: var(--tm-focus);
+        outline: 2px solid var(--tm-focus);
+        outline-offset: 2px;
+        box-shadow: var(--tm-focus-ring);
+    }
+}
+
+.o_talentmatch_comparison {
+    color: var(--tm-ink);
+
+    .o_talentmatch_comparison_notice {
+        margin-bottom: 1rem;
+        border-color: var(--tm-border);
+        background: var(--tm-accent-soft);
+    }
+    blockquote {
+        margin: 0.5rem 0 0;
+        padding-left: 0.75rem;
+        border-left: 3px solid var(--tm-accent);
+        color: var(--tm-muted);
+    }
+}
+
+.o_talentmatch_applicant_page .o_input:focus,
+.o_talentmatch_applicant_page input:focus,
+.o_talentmatch_applicant_page textarea:focus,
+.o_talentmatch_applicant_page select:focus {
+    border-color: var(--tm-focus);
+    outline: 2px solid var(--tm-focus);
+    outline-offset: 2px;
+    box-shadow: var(--tm-focus-ring);
+}
+
+body:has(.o_talentmatch_dashboard, .o_talentmatch_kanban, .o_talentmatch_analysis_view, .o_talentmatch_history_view) .o_main_navbar {
+    background: var(--tm-navbar-bg);
+    color: var(--tm-navbar-ink);
+
+    a,
+    button {
+        color: var(--tm-navbar-ink);
+
+        &:hover,
+        &:focus-visible {
+            background: var(--tm-accent);
+            color: var(--tm-on-accent);
+        }
+    }
+}
+
+body:has(.o_talentmatch_applicant_page) .o_form_view .oe_fileupload .oe_add {
+    padding: 0.65rem;
+    border: 1px dashed var(--tm-border);
+    border-radius: 0.8rem;
+    background: var(--tm-surface);
+    transition: border-color 180ms ease, background-color 180ms ease;
+
+    &:hover,
+    &:focus-within {
+        border-color: var(--tm-accent);
+        background: var(--tm-accent-soft);
+    }
+}
+
+body:has(.o_talentmatch_applicant_page) .o_form_view .o_attachment {
+    border-color: var(--tm-border);
+    border-radius: 0.75rem;
+    background: var(--tm-surface);
+    box-shadow: var(--tm-shadow-sm);
+}
+
+@media (max-width: 1100px) {
+    .o_talentmatch_dashboard_header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .o_talentmatch_metric_strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .o_talentmatch_metric:nth-child(3) {
+        border-right: 0;
+    }
+
+    .o_talentmatch_metric:nth-child(n + 4) {
+        border-top: 1px solid var(--tm-border);
+    }
+}
+
+@media (max-width: 850px) {
+    .o_talentmatch_section_score,
+    .o_talentmatch_section_jobs,
+    .o_talentmatch_section_candidates,
+    .o_talentmatch_section_attention,
+    .o_talentmatch_section_skills,
+    .o_talentmatch_section_review {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .o_talentmatch_dashboard {
+        padding: 0.75rem 0.85rem 1.5rem;
+    }
+
+    .o_talentmatch_dashboard_identity {
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .o_talentmatch_wordmark {
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 0.75rem;
+        font-size: 0.68rem;
+    }
+
+    .o_talentmatch_dashboard_actions {
+        justify-content: flex-start;
+        gap: 0.4rem;
+
+        .btn {
+            flex: 1 1 auto;
+            font-size: 0.7rem;
+        }
+    }
+
+    .o_talentmatch_metric_strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_talentmatch_metric {
+        padding: 0.8rem 0.65rem;
+
+        &:nth-child(3) {
+            border-right: 1px solid var(--tm-border);
+        }
+
+        &:nth-child(2n) {
+            border-right: 0;
+        }
+
+        &:nth-child(n + 3) {
+            border-top: 1px solid var(--tm-border);
+        }
+    }
+
+    .o_talentmatch_metric_label {
+        font-size: 0.58rem;
+    }
+
+    .o_talentmatch_metric small {
+        font-size: 0.6rem;
+    }
+
+    .o_talentmatch_editorial_grid {
+        gap: 0.8rem;
+    }
+
+    .o_talentmatch_section {
+        padding: 1rem;
+    }
+
+    .o_talentmatch_score_body {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .o_talentmatch_score_feature {
+        align-items: center;
+        text-align: center;
+    }
+
+    .o_talentmatch_skill_list {
+        grid-template-columns: 1fr;
+    }
+
+    .o_talentmatch_candidate_row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.2rem 0.6rem;
+
+        .o_talentmatch_candidate_job {
+            grid-column: 1;
+        }
+
+        strong {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+    }
+
+    .o_talentmatch_history_heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_talentmatch_dashboard *,
+    .o_talentmatch_dashboard *::before,
+    .o_talentmatch_dashboard *::after,
+    .o_talentmatch_kanban * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

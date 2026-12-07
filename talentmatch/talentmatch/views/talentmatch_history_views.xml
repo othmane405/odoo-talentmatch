@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_talentmatch_analysis_list" model="ir.ui.view">
+        <field name="name">talentmatch.analysis.list</field>
+        <field name="model">talentmatch.analysis</field>
+        <field name="arch" type="xml">
+            <list class="o_talentmatch_history_view" create="0" edit="0" delete="0" default_order="started_at desc">
+                <field name="started_at"/>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="state" widget="badge"/>
+                <field name="duration_seconds"/>
+                <field name="llm_model"/>
+                <field name="error_detail" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_analysis_form" model="ir.ui.view">
+        <field name="name">talentmatch.analysis.form</field>
+        <field name="model">talentmatch.analysis</field>
+        <field name="arch" type="xml">
+            <form string="Historique d'analyse TalentMatch" class="o_talentmatch_history_view">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="applicant_id"/>
+                        <field name="requested_by"/>
+                        <field name="cv_attachment_id"/>
+                        <field name="cv_attachment_write_date"/>
+                        <field name="started_at"/>
+                        <field name="completed_at"/>
+                        <field name="duration_seconds"/>
+                        <field name="embedding_model"/>
+                        <field name="llm_model"/>
+                    </group>
+                    <group invisible="state != 'error'">
+                        <field name="error_detail" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Verdicts IA et revue humaine">
+                            <field name="review_ids" readonly="state != 'analyzed'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="skill_name"/>
+                                    <field name="ai_status" widget="badge"/>
+                                    <field name="ai_evidence"/>
+                                    <field name="ai_reason"/>
+                                    <field name="human_status"/>
+                                    <field name="review_comment"/>
+                                    <field name="reviewed_by" optional="hide"/>
+                                    <field name="reviewed_at" optional="hide"/>
+                                </list>
+                                <form string="Revue humaine de la compétence">
+                                    <sheet>
+                                        <group>
+                                            <field name="skill_name"/>
+                                            <field name="ai_status"/>
+                                            <field name="ai_evidence"/>
+                                            <field name="ai_reason"/>
+                                            <field name="human_status"/>
+                                            <field name="review_comment"/>
+                                            <field name="reviewed_by"/>
+                                            <field name="reviewed_at"/>
+                                        </group>
+                                        <group string="Historique des corrections">
+                                            <field name="audit_ids">
+                                                <list class="o_talentmatch_history_view" create="0" edit="0" delete="0">
+                                                    <field name="changed_at"/>
+                                                    <field name="changed_by"/>
+                                                    <field name="previous_status"/>
+                                                    <field name="new_status"/>
+                                                    <field name="previous_comment"/>
+                                                    <field name="new_comment"/>
+                                                </list>
+                                            </field>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Instantané technique">
+                            <field name="result_json" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_review_audit_list" model="ir.ui.view">
+        <field name="name">talentmatch.review.audit.list</field>
+        <field name="model">talentmatch.review.audit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="changed_at"/>
+                <field name="changed_by"/>
+                <field name="review_id"/>
+                <field name="previous_status"/>
+                <field name="new_status"/>
+                <field name="previous_comment"/>
+                <field name="new_comment"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_talentmatch_comparison_wizard_form" model="ir.ui.view">
+        <field name="name">talentmatch.comparison.wizard.form</field>
+        <field name="model">talentmatch.comparison.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Comparer les preuves" class="o_talentmatch_history_view">
+                <group>
+                    <field name="job_id"/>
+                    <field name="applicant_ids" widget="many2many_tags"/>
+                </group>
+                <field name="comparison_html" nolabel="1"/>
+                <footer>
+                    <button
+                        name="action_refresh_comparison"
+                        type="object"
+                        string="Actualiser la comparaison"
+                        class="btn-primary"
+                    />
+                    <button string="Fermer" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

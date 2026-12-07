@@ -1,0 +1,79 @@
+{
+  "dataset": "TalentMatch Synthetic Skills v1",
+  "language": "fr",
+  "notice": "Exemples entièrement fictifs, conçus pour l'évaluation technique; aucun CV réel.",
+  "cases": [
+    {
+      "case_id": "TM001",
+      "text": "J'ai nettoyé et préparé des jeux de données avec Python pour une étude de ventes.",
+      "skill": "Python",
+      "gold_status": "demonstrated"
+    },
+    {
+      "case_id": "TM002",
+      "text": "J'ai nettoyé et préparé des jeux de données avec Python pour une étude de ventes.",
+      "skill": "Data Preparation",
+      "gold_status": "demonstrated"
+    },
+    {
+      "case_id": "TM003",
+      "text": "Je maîtrise Python, SQL, Pandas et Scikit-learn.",
+      "skill": "Python",
+      "gold_status": "mention_only"
+    },
+    {
+      "case_id": "TM004",
+      "text": "J'ai entraîné un modèle de régression avec Scikit-learn et évalué ses performances.",
+      "skill": "Machine Learning",
+      "gold_status": "demonstrated"
+    },
+    {
+      "case_id": "TM005",
+      "text": "Mon cursus était spécialisé en informatique décisionnelle.",
+      "skill": "Decision-Making",
+      "gold_status": "not_found"
+    },
+    {
+      "case_id": "TM006",
+      "text": "J'ai coordonné les tâches avec une équipe multidisciplinaire et partagé les résultats.",
+      "skill": "Teamwork",
+      "gold_status": "demonstrated"
+    },
+    {
+      "case_id": "TM007",
+      "text": "Je souhaite développer mes compétences en gestion du temps.",
+      "skill": "Time Management",
+      "gold_status": "mention_only"
+    },
+    {
+      "case_id": "TM008",
+      "text": "Le projet a utilisé SQL pour agréger les données de plusieurs sources.",
+      "skill": "SQL",
+      "gold_status": "demonstrated"
+    },
+    {
+      "case_id": "TM009",
+      "text": "Formation en analyse de données et statistiques.",
+      "skill": "Pandas",
+      "gold_status": "not_found"
+    },
+    {
+      "case_id": "TM010",
+      "text": "J'ai livré les rapports demandés avant chaque échéance pendant six mois.",
+      "skill": "Time Management",
+      "gold_status": "demonstrated"
+    },
+    {
+      "case_id": "TM011",
+      "text": "La fiche de poste demandait Python, mais je ne l'ai pas utilisé.",
+      "skill": "Python",
+      "gold_status": "not_found"
+    },
+    {
+      "case_id": "TM012",
+      "text": "J'ai conçu une expérience, comparé les groupes et justifié le choix final à partir des résultats.",
+      "skill": "Decision-Making",
+      "gold_status": "demonstrated"
+    }
+  ]
+}

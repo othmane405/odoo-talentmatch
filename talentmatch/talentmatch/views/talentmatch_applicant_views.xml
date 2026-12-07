@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_hr_applicant_form_talentmatch" model="ir.ui.view">
+        <field name="name">hr.applicant.form.talentmatch</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='application_details']" position="after">
+                <page
+                    string="TalentMatch — preuves"
+                    name="talentmatch_analysis"
+                    class="o_talentmatch_applicant_page"
+                    groups="hr_recruitment.group_hr_recruitment_user"
+                >
+                    <div class="oe_title">
+                        <span class="badge rounded-pill o_talentmatch_brand_badge">
+                            ANALYSE EXPLICABLE
+                        </span>
+                        <h2 class="mt-2">La preuve avant le score</h2>
+                        <p class="text-muted">
+                            Une compétence n'est comptée comme démontrée que si une citation du CV est vérifiée.
+                            Une simple mention ne suffit pas.
+                        </p>
+                    </div>
+                    <div
+                        class="o_talentmatch_alert o_talentmatch_alert_warning"
+                        role="alert"
+                        invisible="talentmatch_analysis_state != 'analyzed' or talentmatch_total_skills &gt; 0"
+                    >
+                        Cette candidature contient une ancienne analyse. Relancez-la pour obtenir
+                        la nouvelle cartographie des preuves.
+                    </div>
+                    <div
+                        class="o_talentmatch_alert o_talentmatch_alert_info"
+                        role="status"
+                        invisible="talentmatch_analysis_state != 'not_analyzed' or talentmatch_total_skills &gt; 0"
+                    >
+                        Lancez l'analyse pour créer la cartographie des preuves de cette candidature.
+                    </div>
+                    <div
+                        class="o_talentmatch_alert o_talentmatch_alert_warning"
+                        role="alert"
+                        invisible="not talentmatch_analysis_is_stale"
+                    >
+                        Les compétences attendues ou l'offre ont changé depuis cette analyse.
+                        Les résultats sont historiques et ne représentent pas l'état actuel.
+                        Relancez l'analyse pour actualiser la cartographie.
+                    </div>
+                    <group
+                        col="4"
+                        invisible="talentmatch_total_skills == 0 or talentmatch_analysis_is_stale"
+                    >
+                        <field
+                            name="talentmatch_demonstrated_count"
+                            widget="statinfo"
+                            string="Démontrées"
+                        />
+                        <field
+                            name="talentmatch_mentioned_count"
+                            widget="statinfo"
+                            string="Mentions seules"
+                        />
+                        <field
+                            name="talentmatch_unconfirmed_count"
+                            widget="statinfo"
+                            string="À vérifier"
+                        />
+                        <field
+                            name="talentmatch_analysis_state"
+                            widget="badge"
+                            string="État de l'analyse"
+                            decoration-success="talentmatch_analysis_state == 'analyzed'"
+                            decoration-warning="talentmatch_analysis_state == 'analyzing'"
+                            decoration-danger="talentmatch_analysis_state == 'error'"
+                        />
+                    </group>
+                    <div
+                        class="o_talentmatch_alert o_talentmatch_alert_info"
+                        role="status"
+                        invisible="talentmatch_analysis_state != 'analyzing'"
+                    >
+                        Analyse en cours. Le dernier résultat réussi reste conservé jusqu'à la
+                        validation complète du nouveau résultat.
+                    </div>
+                    <div
+                        class="o_talentmatch_alert o_talentmatch_alert_danger"
+                        role="alert"
+                        invisible="talentmatch_analysis_state != 'error'"
+                    >
+                        <strong>La tentative la plus récente a échoué.</strong>
+                        Le dernier résultat réussi, s'il existe, est conservé.
+                        <field name="talentmatch_analysis_error" nolabel="1"/>
+                    </div>
+                    <group
+                        invisible="talentmatch_total_skills == 0 or talentmatch_analysis_is_stale"
+                    >
+                        <field
+                            name="talentmatch_score"
+                            string="Couverture des preuves fortes"
+                            widget="talentmatch_score_ring"
+                        />
+                        <field
+                            name="talentmatch_total_skills"
+                            string="Compétences évaluées"
+                        />
+                        <field
+                            name="talentmatch_analysis_date"
+                            string="Dernière analyse réussie"
+                        />
+                    </group>
+                    <div class="o_talentmatch_alert o_talentmatch_alert_info" role="note">
+                        Cet indicateur correspond à la part des compétences attendues qui sont démontrées
+                        par une citation vérifiable. Ce n'est ni une probabilité de réussite ni une décision
+                        automatique de recrutement.
+                    </div>
+                    <button
+                        name="action_analyze_cv"
+                        type="object"
+                        string="Analyser ou actualiser le CV"
+                        class="btn-primary mb-3"
+                        invisible="talentmatch_analysis_state == 'analyzing'"
+                    />
+                    <notebook>
+                        <page
+                            string="Cartographie des preuves"
+                            name="talentmatch_evidence"
+                            invisible="talentmatch_total_skills == 0 or talentmatch_analysis_is_stale"
+                        >
+                            <field
+                                name="talentmatch_evidence_report"
+                                nolabel="1"
+                                widget="html"
+                                class="o_talentmatch_evidence_report"
+                                placeholder="Lancez l'analyse pour examiner les preuves compétence par compétence."
+                            />
+                        </page>
+                        <page
+                            string="Texte extrait du CV"
+                            name="talentmatch_cv_text"
+                            invisible="talentmatch_total_skills == 0 or talentmatch_analysis_is_stale"
+                        >
+                            <p class="text-muted">
+                                Texte extrait du document source. Les CV scannés peuvent nécessiter un OCR.
+                            </p>
+                            <field name="talentmatch_cv_text" nolabel="1"/>
+                        </page>
+                        <page
+                            string="Historique et revue humaine"
+                            name="talentmatch_history"
+                        >
+                            <p class="text-muted">
+                                Les verdicts IA sont conservés séparément des verdicts du recruteur.
+                                Les corrections humaines sont horodatées et leur historique est consultable.
+                            </p>
+                            <field name="talentmatch_analysis_ids">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="started_at"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="completed_at"/>
+                                    <field name="duration_seconds"/>
+                                    <field name="llm_model"/>
+                                    <field name="embedding_model" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
